@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT English Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo" data-section="home">
+            <span class="logo-icon">IT</span>
+            <span>English Academy</span>
+        </a>
+        <!--навигация по разделам-->
+        <nav class="navigation">
+            <button class="nav-link active" data-section="home">Главная</button>
+            <button class="nav-link" data-section="dictionary">Словарь</button>
+            <button class="nav-link" data-section="tests">Тесты</button>
+            <button class="nav-link" data-section="progress">Мой прогресс</button>
+            <button class="nav-link" data-section="game">Игра</button>
+        </nav>
+    </header>
+<!--контейнер главная страница-->
+    <main class="container">
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <p class="subtitle">АНГЛИЙСКИЙ ДЛЯ IT</p>
+                    <h1>Изучай английский<br>вместе с IT Academy</h1>
+                    <p class="hero-description">
+                        Изучай технические термины, проверяй свои знания
+                        и постепенно расширяй словарный запас
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <button class="primary-button" data-section="dictionary">
+                            Перейти к словарю
+                        </button>
+                        <button class="secondary-button" data-section="tests">
+                            Начать тестирование
+                        </button>
+                    </div>
+                </div>
+<!--мотивационная фразочка))))-->
+                <div class="hero-card">
+                    <div class="hero-card-icon"></div>
+                    <h2>NEVER GIVE UP🌺</h2>
+                    <p></p>
+                </div>
+            </div>
+<!--карточки с кратуким описанием-->
+            <div class="features">
+                <article class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>IT-словарь</h3>
+                    <p>150 полезных английских терминов с переводом и примерами.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Тесты</h3>
+                    <p>10 тематических тестов для проверки полученных знаний.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Прогресс</h3>
+                    <p>Следи за изученными словами и результатами тестирования.</p>
+                </article>
+                <button class="primary-button" data-section="game">
+                    Игра
+                </button>
+            </div>
+        </section>
+<!--словарь, разделы, фильтрация-->
+        <section id="dictionary" class="page-section">
+            <div class="section-heading">
+                <p class="subtitle">ТВОЙ СЛОВАРЬ</p>
+                <h1>IT-словарь</h1>
+                <p>Изучай новые слова и запоминай технические термины.</p>
+            </div>
+
+            <div class="dictionary-controls">
+                <label for="search-input">Поиск по словарю</label>
+                <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Поиск английского слова или перевода..."
+                >
+                <label for="category-filter">Категория</label>
+                <select id="category-filter">
+                    <option value="all">Все категории</option>
+                </select>
+            </div>
+            <div class="dictionary-info">
+                <span id="words-count">Найдено слов: 0</span>
+                <span id="learned-count">Изучено: 0</span>
+            </div>
+<!--контейнер пуст, данные берутся из дата джс-->
+            <div id="dictionary-list" class="dictionary-grid"></div>
+        </section>
+        <section id="tests" class="page-section">
+            <div class="section-heading">
+                <p class="subtitle">ПРОВЕРЬ СЕБЯ</p>
+                <h1>Тестирование</h1>
+                <p>Выбери тему и проверь, насколько хорошо ты знаешь IT-английский.</p>
+            </div>
+
+            <div id="quiz-list" class="quiz-grid"></div>
+
+            <div id="quiz-container" class="quiz-container hidden">
+                <div class="quiz-top">
+                    <button id="back-to-quizzes" class="text-button">
+                        ← К списку тестов
+                    </button>
+                    <span id="question-number"></span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="quiz-progress" class="progress-fill"></div>
+                </div>
+
+                <h2 id="question-text"></h2>
+
+                <div id="answer-options" class="answer-options"></div>
+
+                <p id="answer-feedback" class="answer-feedback"></p>
+
+                <button id="next-question" class="primary-button" disabled>
+                    Следующий вопрос
+                </button>
+            </div>
+            <div id="quiz-result" class="quiz-result hidden"></div>
+        </section>
+<!--прогресс-->
+        <section id="progress" class="page-section">
+            <div class="section-heading">
+                <p class="subtitle">ТВОИ ДОСТИЖЕНИЯ</p>
+                <h1>Мой прогресс</h1>
+                <p>Здесь отображаются результаты твоего обучения.</p>
+            </div>
+
+            <div class="progress-cards">
+                <article class="stat-card">
+                    <span class="stat-icon"></span>
+                    <p>Изученные слова</p>
+                    <h2 id="stat-learned">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon"></span>
+                    <p>Пройденные тесты</p>
+                    <h2 id="stat-tests">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon"></span>
+                    <p>Средний результат</p>
+                    <h2 id="stat-average">0%</h2>
+                </article>
+            </div>
+
+            <div class="progress-details">
+                <h2>Последние результаты</h2>
+                <div id="results-list"></div>
+            </div>
+
+            <button id="reset-progress" class="danger-button">
+                Сбросить прогресс
+            </button>
+        </section>
+<!--игра-->
+        <section id="game" class="page-section">
+    <div class="section-heading">
+        <p class="subtitle">ТРЕНИРУЙСЯ ИГРАЯ</p>
+        <h1>Учись играя</h1>
+        <p>Игровые раунды для изучения IT-английского.</p>
+    </div>
+    <div id="game-container"></div>
+</section>
+<!--подвал, очень кратко-->
+    </main>
+
+    <footer class="footer">
+        <p>IT English Academy 2026</p>
+        <p>Учебная платформа для изучения технического английского</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
